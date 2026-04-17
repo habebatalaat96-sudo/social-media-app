@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.JWT_USER_SIGNATURE = exports.JWT_ADMIN_SIGNATURE = exports.PASSWORD = exports.EMAIL = exports.SALT = exports.MONGO_URL = exports.PORT = void 0;
+const dotenv_1 = require("dotenv");
+const path_1 = require("path");
+const NODE_ENV = process.env.NODE_ENV;
+(0, dotenv_1.config)({ path: (0, path_1.resolve)(__dirname, `../../.env.${NODE_ENV}`) });
+exports.PORT = Number(process.env.PORT) || 7000;
+exports.MONGO_URL = process.env.MONGO_URL;
+exports.SALT = Number(process.env.SALT);
+exports.EMAIL = process.env.EMAIL;
+exports.PASSWORD = process.env.PASSWORD;
+exports.JWT_ADMIN_SIGNATURE = process.env.JWT_ADMIN_SIGNATURE;
+exports.JWT_USER_SIGNATURE = process.env.JWT_USER_SIGNATURE;
